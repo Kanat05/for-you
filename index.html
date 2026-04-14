@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для тебя</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 85%;
+            z-index: 10;
+            position: relative;
+        }
+
+        #love-text {
+            color: #d81b60;
+            font-size: 1.6rem;
+            margin-bottom: 25px;
+            min-height: 80px;
+            font-weight: bold;
+            transition: opacity 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        button {
+            background-color: #ff4081;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 64, 129, 0.3);
+            transition: transform 0.2s;
+            position: relative;
+            z-index: 11;
+        }
+
+        button:active { transform: scale(0.95); }
+
+        #final-assets {
+            display: none;
+            margin-top: 20px;
+        }
+
+        .jumping-gif {
+            max-width: 200px;
+            height: auto;
+            border-radius: 15px;
+            animation: jump 0.6s infinite alternate;
+        }
+
+        @keyframes jump {
+            from { transform: translateY(0); }
+            to { transform: translateY(-25px); }
+        }
+
+        /* Настройки для летящих сердец */
+        .heart {
+            position: absolute;
+            color: #ff80ab;
+            user-select: none;
+            pointer-events: none;
+            z-index: 1;
+            animation: moveUp linear forwards;
+        }
+
+        @keyframes moveUp {
+            0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="love-text">Тут кое-что для тебя... ✨</div>
+        <button onclick="nextStep()" id="action-btn">Нажми на меня 👆</button>
+
+        <div id="final-assets">
+            <img src="my_animation.gif.gif" alt="Love GIF" class="jumping-gif">
+        </div>
+    </div>
+
+    <script>
+        const phases = [
+            "Я долго думал, как тебе это сказать... 🤔",
+            "И решил сделать этот маленький сайт... 💻✨",
+            "Просто чтобы ты знала... 🤫",
+            "Каждый день с тобой — это настоящий подарок 🎁",
+            "Твоя улыбка делает мой мир намного ярче ✨😊",
+            "Ты — самый важный и родной человек для меня... 🌎❤️",
+            "Я ценю каждое мгновение, проведенное вместе ⏳💞",
+            "И хочу, чтобы ты всегда чувствовала мою поддержку 🫂",
+            "Потому что на самом деле... 🥁",
+            "Я ТЕБЯ ОЧЕНЬ СИЛЬНО ЛЮБЛЮ! 💖🔥"
+        ];
+
+        let currentPhase = 0;
+
+        function nextStep() {
+            const textElement = document.getElementById('love-text');
+            const btnElement = document.getElementById('action-btn');
+            const finalAssets = document.getElementById('final-assets');
+
+            if (currentPhase < phases.length) {
+                textElement.style.opacity = 0;
+                setTimeout(() => {
+                    textElement.innerHTML = phases[currentPhase];
+                    textElement.style.opacity = 1;
+                    
+                    if (currentPhase === phases.length - 1) {
+                        btnElement.innerHTML = "Ты правда это чувствуешь? 🥺";
+                    } else {
+                        btnElement.innerHTML = "Дальше... 👉";
+                    }
+                    currentPhase++;
+                }, 300);
+            } else {
+                textElement.innerHTML = "Ты — моё самое большое счастье! 🥰🌟";
+                btnElement.style.display = 'none';
+                finalAssets.style.display = 'block';
+                // Запускаем мощный дождь из сердец
+                startHeartRain();
+            }
+        }
+
+        function startHeartRain() {
+            // Создаем 100 сердец с разной задержкой для эффекта бесконечного потока
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    // Случайно выбираем вид сердечка для разнообразия
+                    const heartTypes = ['❤️', '💖', '💝', '💕', '💗'];
+                    heart.innerHTML = heartTypes[Math.floor(Math.random() * heartTypes.length)];
+                    
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                    heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                    heart.style.opacity = Math.random();
+                    
+                    document.body.appendChild(heart);
+                    
+                    // Удаляем элемент после завершения анимации, чтобы не тормозило
+                    setTimeout(() => heart.remove(), 5000);
+                }, i * 100); 
+            }
+            
+            // И запускаем цикл, чтобы сердца продолжали лететь
+            setTimeout(startHeartRain, 10000);
+        }
+    </script>
+</body>
+</html>
